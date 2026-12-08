@@ -1,0 +1,38 @@
+# Example configuration only. All values below are placeholders.
+# Real block records and real gate output must NOT be committed.
+
+gate:
+  name: example-gate
+  version: "0.0.0-example"
+  # The tracker never edits these rules; it only records their verdicts.
+
+ledger:
+  blocks: blocks.json            # real records live here; git-ignored
+  format: json                   # a JSON list of block records
+
+classification:
+  labels:
+    - quoted-history
+    - real-intent
+  # quoted-history triggers are candidates for the whitelist pending queue.
+
+decisions:
+  - whitelisted
+  - confirmed-block
+  - pending
+
+example_blocked_items:
+  - id: blk-001
+    item_ref: example-item-alpha
+    trigger_keyword: example-flagged-word
+    keyword_found_in: quoted
+    intent_matches: false
+    routed_to: whitelist-queue
+    decision: pending
+  - id: blk-002
+    item_ref: example-item-beta
+    trigger_keyword: example-flagged-word-two
+    keyword_found_in: current
+    intent_matches: true
+    routed_to: none
+    decision: confirmed-block
